@@ -5,7 +5,6 @@ import './App.css';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import BottomCtaBanner from './components/BottomCtaBanner';
-import EventFloatingPopup from './components/EventFloatingPopup';
 
 // Pages
 import HomePage from './pages/HomePage';
@@ -198,12 +197,6 @@ export default function App() {
           />
         )}
       </main>
-
-      {/* Floating Event Glimpse Popup */}
-      <EventFloatingPopup 
-        activePage={activePage} 
-        onNavigate={navigateTo} 
-      />
 
       {/* Section 5 CTA Banner (Customized natively inside AdcPathwayPage) */}
       {activePage !== 'adc-pathway' && (

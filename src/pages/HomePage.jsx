@@ -9,6 +9,7 @@ import PortraitReelCard from "../components/PortraitReelCard";
 import CircularServicesInfographic from "../components/CircularServicesInfographic";
 
 // Section 5: Facilities Showcase
+import adcVicPark10 from "../assets/ADCVicPark-10.jpg";
 import gallery1 from "../assets/gallery-1.jpg";
 import gallery2 from "../assets/gallery-2.jpg";
 import gallery3 from "../assets/gallery-3.jpg";
@@ -154,29 +155,34 @@ export default function HomePage({ onNavigate, _onOpenModal }) {
 
   const FACILITY_SLIDES = [
     {
+      img: adcVicPark10,
+      title: "Technical Task Simulation Area",
+      desc: "Full simulation suite with calibrated dental chairs and task stations",
+    },
+    {
       img: gallery1,
-      // title: "Modern Clinical Facilities",
-      // desc: "Designed specifically for ADC examination standards",
+      title: "OSCE Room 3",
+      desc: "Dental chair, X-ray, LA and extraction simulation suite",
     },
     {
       img: gallery2,
-      // title: "Phantom Head Simulation Lab",
-      // desc: "Calibrated mannequins & real clinical handpieces",
+      title: "OSCE Room 2 – CPR & Syncope Simulation",
+      desc: "CPR and syncope manikins for emergency-management practice",
     },
     {
       img: gallery3,
-      // title: "Clinical Chairside Workstation",
-      // desc: "State-of-the-art dental delivery units & suction systems",
+      title: "Library & Learning Resources",
+      desc: "Dedicated reference texts and study resources for ADC Part 2",
     },
     {
       img: gallery4,
-      // title: "OSCE Audio-Visual Station",
-      // desc: "Mock communication scenarios & structured examiner feedback",
+      title: "Candidate Lounge Area",
+      desc: "Comfortable lounge and preparation space for candidates",
     },
     {
       img: gallery5,
-      // title: "Perth Dedicated Study Space",
-      // desc: "Quiet independent study facility for active members",
+      title: "Reception Area",
+      desc: "Welcoming front desk at our Victoria Park training centre",
     },
   ];
 
@@ -974,7 +980,7 @@ export default function HomePage({ onNavigate, _onOpenModal }) {
                   </div>
                 </div>
 
-                {/* 5 Vertical Thumbnails on Right */}
+                {/* Vertical Thumbnails on Right */}
                 <div className="ns-fac-side-thumbs">
                   {FACILITY_SLIDES.map((slide, idx) => (
                     <button

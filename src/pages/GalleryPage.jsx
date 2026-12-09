@@ -1,13 +1,14 @@
 import React, { useState, useEffect } from "react";
-import adcVicPark2 from "../assets/ADCVicPark-2.jpg";
+import facilityEntrance from "../assets/facility-entrance.jpg";
+import facilityWaitingArea from "../assets/facility-waiting-area.jpg";
+import facilityBelongingsArea from "../assets/facility-belongings-area.jpg";
+import facilityOsceRoom1 from "../assets/facility-osce-room-1.jpg";
 import adcVicPark5 from "../assets/ADCVicPark-5.jpg";
 import adcVicPark10 from "../assets/ADCVicPark-10.jpg";
-import adcVicPark13 from "../assets/ADCVicPark-13.jpg";
 import gallery1 from "../assets/gallery-1.jpg";
 import gallery2 from "../assets/gallery-2.jpg";
 import gallery3 from "../assets/gallery-3.jpg";
 import gallery4 from "../assets/gallery-4.jpg";
-import gallery5 from "../assets/gallery-5.jpg";
 
 export default function GalleryPage({ _onNavigate, _onOpenModal }) {
   const [activeFilter, setActiveFilter] = useState("all");
@@ -16,88 +17,102 @@ export default function GalleryPage({ _onNavigate, _onOpenModal }) {
   const GALLERY_ITEMS = [
     {
       id: 1,
-      title: "Technical Skills Demonstration Area",
-      category: "simulation",
-      categoryLabel: "Technical Skills Demonstration",
-      desc: "Live mentor-led clinical demonstration setup with overhead camera and lighting rig for clear close-up guidance on phantom head procedures.",
-      img: adcVicPark2,
+      title: "Entrance – ADC Experts Premises",
+      category: "premises",
+      categoryLabel: "01 • Premises",
+      desc: "Main entrance and access point to the ADC Experts training and simulation premises.",
+      img: facilityEntrance,
       objectPosition: "center center",
     },
     {
       id: 2,
-      title: "Technical Task Station",
-      category: "simulation",
-      categoryLabel: "Technical Task Station",
-      desc: "Individual clinical simulation station equipped with dental delivery unit, overhead LED operating light, monitor, handpieces, and phantom head.",
-      img: adcVicPark5,
-      objectPosition: "center 58%",
+      title: "Waiting Area",
+      category: "premises",
+      categoryLabel: "02 • Premises",
+      desc: "Dedicated waiting area for candidates attending training, assessment and simulation sessions.",
+      img: facilityWaitingArea,
+      objectPosition: "center 55%",
     },
     {
       id: 3,
-      title: "Technical Task Station",
+      title: "Candidate Belongings Area",
+      category: "premises",
+      categoryLabel: "03 • Candidate Facilities",
+      desc: "Designated secure area for candidates to store personal belongings during sessions.",
+      img: facilityBelongingsArea,
+      objectPosition: "center 60%",
+    },
+    {
+      id: 4,
+      title: "Candidate Lounge Area",
+      category: "premises",
+      categoryLabel: "04 • Candidate Facilities",
+      desc: "Dedicated candidate lounge and preparation area providing a comfortable space for candidates before and between sessions.",
+      img: gallery4,
+      objectPosition: "center center",
+    },
+    {
+      id: 5,
+      title: "OSCE Room 1 – Communications",
+      category: "osce",
+      categoryLabel: "05 • OSCE Suites",
+      desc: "Dedicated OSCE simulation room designed to replicate an examination-style clinical assessment environment.",
+      img: facilityOsceRoom1,
+      objectPosition: "center 62%",
+    },
+    {
+      id: 6,
+      title: "OSCE Room 2 – CPR & Syncope Simulation",
+      category: "osce",
+      categoryLabel: "06 • OSCE Suites",
+      desc: "OSCE simulation room equipped with CPR and syncope manikins for emergency-management and medical-emergency scenario practice.",
+      img: gallery2,
+      objectPosition: "center center",
+    },
+    {
+      id: 7,
+      title: "OSCE Room 3 – Dental Chair, X-ray, LA & Extraction Simulation",
+      category: "osce",
+      categoryLabel: "07 • OSCE Suites",
+      desc: "Clinical simulation room equipped with a dental chair and facilities for practising radiographic interpretation, local anaesthesia and extraction-related tasks using appropriate dental simulation equipment/manikins.",
+      img: gallery1,
+      objectPosition: "center center",
+    },
+    {
+      id: 8,
+      title: "Simulation Area",
       category: "simulation",
-      categoryLabel: "Technical Task Station",
-      desc: "Full row of dedicated ADC technical task stations replicating Australian Dental Council examination room layout and ergonomics.",
+      categoryLabel: "08 • Simulation Lab",
+      desc: "Dedicated practical simulation area for hands-on clinical and technical task preparation.",
       img: adcVicPark10,
       objectPosition: "center center",
     },
     {
-      id: 4,
-      title: "ADC Experts Team",
-      category: "team",
-      categoryLabel: "ADC Experts Team",
-      desc: "Our Perth clinical mentors and support team inside the Victoria Park training centre.",
-      img: adcVicPark13,
-      objectPosition: "center 20%",
-    },
-    {
-      id: 5,
-      title: "Modern Clinical Operatory",
-      category: "chairs",
-      categoryLabel: "Dental Chairs & Operatory",
-      desc: "Ergonomic A-dec style dental delivery units with LED operating lights, high-volume evacuation, and pneumatic foot controls.",
-      img: gallery1,
-    },
-    {
-      id: 6,
-      title: "Phantom Head Simulation Station",
-      category: "simulation",
-      categoryLabel: "Simulation Lab",
-      desc: "Precision typodont mannequins mounted on realistic patient simulators calibrated to ADC Melbourne examination standards.",
-      img: gallery2,
-    },
-    {
-      id: 7,
-      title: "Digital Radiography & Treatment Planning",
-      category: "equipment",
-      categoryLabel: "Clinical Equipment",
-      desc: "High-definition digital OPG and bitewing radiographic display monitors for diagnostic OSCE case preparation.",
-      img: gallery3,
-    },
-    {
-      id: 8,
-      title: "Clinical Instrumentation & Handpieces",
-      category: "equipment",
-      categoryLabel: "Clinical Equipment",
-      desc: "ADC-compliant high-speed electric handpieces, burs, rubber dam kits, and restorative armamentarium.",
-      img: gallery4,
-    },
-    {
       id: 9,
-      title: "Dedicated Hands-On Training Suite",
-      category: "chairs",
-      categoryLabel: "Dental Chairs & Operatory",
-      desc: "Full operatory workstation with clean daylight illumination and real-world clinical ergonomics.",
-      img: gallery5,
+      title: "Technical Task Stations",
+      category: "simulation",
+      categoryLabel: "09 • Simulation Lab",
+      desc: "Individual stations arranged for specific ADC Part 2 technical tasks, allowing candidates to practise individual procedures in a structured examination-style environment.",
+      img: adcVicPark5,
+      objectPosition: "center 58%",
+    },
+    {
+      id: 10,
+      title: "Library & Learning Resources",
+      category: "resources",
+      categoryLabel: "10 • Learning Resources",
+      desc: "Candidate access to a dedicated library and learning-resource area containing materials to support ADC Part 2 preparation, revision and self-directed learning.",
+      img: gallery3,
+      objectPosition: "center center",
     },
   ];
 
   const FILTER_TABS = [
     { id: "all", label: "All Photos" },
-    { id: "chairs", label: "Dental Chairs" },
-    { id: "simulation", label: "Simulation Lab" },
-    { id: "equipment", label: "Equipment & Tools" },
-    { id: "team", label: "ADC Experts Team" },
+    { id: "premises", label: "Premises & Lounge" },
+    { id: "osce", label: "OSCE Suites" },
+    { id: "simulation", label: "Simulation & Stations" },
+    { id: "resources", label: "Learning Resources" },
   ];
 
   const filteredItems =
@@ -149,7 +164,10 @@ export default function GalleryPage({ _onNavigate, _onOpenModal }) {
                   key={tab.id}
                   type="button"
                   className={`gallery-filter-btn ${activeFilter === tab.id ? "active" : ""}`}
-                  onClick={() => setActiveFilter(tab.id)}
+                  onClick={() => {
+                    setActiveFilter(tab.id);
+                    setLightboxIndex(null);
+                  }}
                 >
                   {tab.label}
                 </button>

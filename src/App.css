@@ -7402,7 +7402,7 @@
 .ns-fac-side-thumbs {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 6px;
 }
 
 .ns-fac-thumb-btn {
