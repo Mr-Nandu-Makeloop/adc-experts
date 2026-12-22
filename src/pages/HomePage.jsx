@@ -11,7 +11,6 @@ import CircularServicesInfographic from "../components/CircularServicesInfograph
 // Section 5: Facilities Showcase
 import adcVicPark10 from "../assets/ADCVicPark-10.jpg";
 import gallery1 from "../assets/gallery-1.jpg";
-import gallery2 from "../assets/gallery-2.jpg";
 import gallery3 from "../assets/gallery-3.jpg";
 import gallery4 from "../assets/gallery-4.jpg";
 import gallery5 from "../assets/gallery-5.jpg";
@@ -28,7 +27,7 @@ import BooksDecoration from "../components/3d/BooksDecoration";
 import { openStripeCheckout } from "../config/stripe";
 
 export default function HomePage({ onNavigate, _onOpenModal }) {
-  // Video Showcase State for Section 2 (6 Portrait 9:16 In-Clinic Reels)
+  // Video Showcase State for Section 2 (Portrait 9:16 In-Clinic Reels)
   const [activeReelIndex, setActiveReelIndex] = useState(null);
   const [isReelsMuted, setIsReelsMuted] = useState(true);
   const [activeCategoryFilter, setActiveCategoryFilter] = useState("ALL");
@@ -75,17 +74,6 @@ export default function HomePage({ onNavigate, _onOpenModal }) {
     {
       id: "reel-4",
       num: "04",
-      src: "https://f8140181-bd56-4776-8542-061a7104f81c.s3.us-west-1.amazonaws.com/video_assets/IMG_8032-alt.MOV",
-      // title: "Instrument Handling & Finger Rests",
-      // subtitle:
-      //   "Fulcrum stability, mirror retraction & indirect vision lighting",
-      // category: "Ergonomics",
-      // tag: "ERGONOMICS",
-      // duration: "Precision",
-    },
-    {
-      id: "reel-5",
-      num: "05",
       src: "https://f8140181-bd56-4776-8542-061a7104f81c.s3.us-west-1.amazonaws.com/video_assets/IMG_8032.MOV",
       // title: "Restorative Cavity & Matrix Setup",
       // subtitle:
@@ -94,17 +82,6 @@ export default function HomePage({ onNavigate, _onOpenModal }) {
       // tag: "RESTORATIVE",
       // duration: "Clinical",
     },
-    // {
-    //   id: "reel-6",
-    //   num: "06",
-    //   src: "https://adc-experts.s3.ap-southeast-2.amazonaws.com/video_assets/IMG_8032-alt.MOV",
-    //   // title: "Candidate Debrief & Rubric Feedback",
-    //   // subtitle:
-    //   //   "1-on-1 examiner rubric evaluation, scoring criteria & practical tips",
-    //   // category: "OSCE Mentoring",
-    //   // tag: "MENTORING",
-    //   // duration: "Evaluation",
-    // },
   ];
 
   const handlePlayReel = (index) => {
@@ -163,11 +140,6 @@ export default function HomePage({ onNavigate, _onOpenModal }) {
       img: gallery1,
       title: "OSCE Room 3",
       desc: "Dental chair, X-ray, LA and extraction simulation suite",
-    },
-    {
-      img: gallery2,
-      title: "OSCE Room 2 – CPR & Syncope Simulation",
-      desc: "CPR and syncope manikins for emergency-management practice",
     },
     {
       img: gallery3,
@@ -388,9 +360,9 @@ export default function HomePage({ onNavigate, _onOpenModal }) {
       </section>
 
       {/* ======================================================================
-          SECTION 2: TRAINING VIDEO SHOWCASE (6 Portrait 9:16 In-Clinic Reels)
+          SECTION 2: TRAINING VIDEO SHOWCASE (Portrait 9:16 In-Clinic Reels)
           - Header: Eyebrow with pulsating dot, Title, Description, Reel Counter & Carousel Navigation
-          - Category Filter Pills for rapid navigation across the 6 reels
+          - Category Filter Pills for rapid navigation across the reels
           - Full-Bleed 9:16 Portrait Reels Carousel with native playback, audio toggle, and seek
           - Reassurance Trust Strip & CTA
           ====================================================================== */}
@@ -409,10 +381,11 @@ export default function HomePage({ onNavigate, _onOpenModal }) {
                 <span className="ns-text-terracotta">Training in Action </span>
               </h2>
               <p className="ns-section-lead">
-                Explore 6 vertical clinical reels recorded directly inside our
-                Perth Training Centre. See hands-on phantom head procedures,
-                real chairside workflows, and live candidate mentoring so you
-                step into your ADC examination with full clarity and confidence.
+                Explore {PORTRAIT_REELS.length} vertical clinical reels recorded
+                directly inside our Perth Training Centre. See hands-on phantom
+                head procedures, real chairside workflows, and live candidate
+                mentoring so you step into your ADC examination with full
+                clarity and confidence.
               </p>
             </div>
 
@@ -425,7 +398,9 @@ export default function HomePage({ onNavigate, _onOpenModal }) {
                     : "01"}
                 </span>
                 <span className="ns-reels-counter-sep">/</span>
-                <span className="ns-reels-counter-total">06</span>
+                <span className="ns-reels-counter-total">
+                  {PORTRAIT_REELS.length.toString().padStart(2, "0")}
+                </span>
               </div>
 
               {/* Master Audio Toggle */}
@@ -531,7 +506,7 @@ export default function HomePage({ onNavigate, _onOpenModal }) {
               className={`ns-filter-pill ${activeCategoryFilter === "ALL" ? "active" : ""}`}
               onClick={() => handleSelectReelFilter("ALL", null)}
             >
-              All Reels (5)
+              All Reels ({PORTRAIT_REELS.length})
             </button>
             {PORTRAIT_REELS.map((reel, idx) => (
               <button
@@ -546,13 +521,13 @@ export default function HomePage({ onNavigate, _onOpenModal }) {
             ))}
           </div>
 
-          {/* 6 Portrait Reels Carousel Track */}
+          {/* Portrait Reels Carousel Track */}
           <div
             ref={reelsCarouselRef}
             className="ns-portrait-reels-track adc-fade-up"
             tabIndex={0}
             role="region"
-            aria-label="6 Portrait Clinical Training Reels"
+            aria-label={`${PORTRAIT_REELS.length} Portrait Clinical Training Reels`}
           >
             {PORTRAIT_REELS.map((reel, idx) => (
               <PortraitReelCard

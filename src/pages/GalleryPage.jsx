@@ -6,7 +6,6 @@ import facilityOsceRoom1 from "../assets/facility-osce-room-1.jpg";
 import adcVicPark5 from "../assets/ADCVicPark-5.jpg";
 import adcVicPark10 from "../assets/ADCVicPark-10.jpg";
 import gallery1 from "../assets/gallery-1.jpg";
-import gallery2 from "../assets/gallery-2.jpg";
 import gallery3 from "../assets/gallery-3.jpg";
 import gallery4 from "../assets/gallery-4.jpg";
 
@@ -62,45 +61,36 @@ export default function GalleryPage({ _onNavigate, _onOpenModal }) {
     },
     {
       id: 6,
-      title: "OSCE Room 2 – CPR & Syncope Simulation",
-      category: "osce",
-      categoryLabel: "06 • OSCE Suites",
-      desc: "OSCE simulation room equipped with CPR and syncope manikins for emergency-management and medical-emergency scenario practice.",
-      img: gallery2,
-      objectPosition: "center center",
-    },
-    {
-      id: 7,
       title: "OSCE Room 3 – Dental Chair, X-ray, LA & Extraction Simulation",
       category: "osce",
-      categoryLabel: "07 • OSCE Suites",
+      categoryLabel: "06 • OSCE Suites",
       desc: "Clinical simulation room equipped with a dental chair and facilities for practising radiographic interpretation, local anaesthesia and extraction-related tasks using appropriate dental simulation equipment/manikins.",
       img: gallery1,
       objectPosition: "center center",
     },
     {
-      id: 8,
+      id: 7,
       title: "Simulation Area",
       category: "simulation",
-      categoryLabel: "08 • Simulation Lab",
+      categoryLabel: "07 • Simulation Lab",
       desc: "Dedicated practical simulation area for hands-on clinical and technical task preparation.",
       img: adcVicPark10,
       objectPosition: "center center",
     },
     {
-      id: 9,
+      id: 8,
       title: "Technical Task Stations",
       category: "simulation",
-      categoryLabel: "09 • Simulation Lab",
+      categoryLabel: "08 • Simulation Lab",
       desc: "Individual stations arranged for specific ADC Part 2 technical tasks, allowing candidates to practise individual procedures in a structured examination-style environment.",
       img: adcVicPark5,
       objectPosition: "center 58%",
     },
     {
-      id: 10,
+      id: 9,
       title: "Library & Learning Resources",
       category: "resources",
-      categoryLabel: "10 • Learning Resources",
+      categoryLabel: "09 • Learning Resources",
       desc: "Candidate access to a dedicated library and learning-resource area containing materials to support ADC Part 2 preparation, revision and self-directed learning.",
       img: gallery3,
       objectPosition: "center center",

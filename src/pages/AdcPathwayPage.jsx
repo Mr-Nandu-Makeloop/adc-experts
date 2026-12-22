@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import trainingCentreImg from "../assets/gallery-1.jpg";
-import simulationLabImg from "../assets/gallery-2.jpg";
+import simulationLabImg from "../assets/ADCVicPark-2.jpg";
 import ctaDoctorImg from "../assets/cta-doctor-tight.webp";
 import { openStripeCheckout } from "../config/stripe";
 
@@ -951,6 +951,7 @@ export default function AdcPathwayPage({ onNavigate, onOpenModal }) {
                           display: "block",
                           maxHeight: "280px",
                           objectFit: "cover",
+                          objectPosition: "center 58%",
                         }}
                         loading="lazy"
                       />
